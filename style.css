@@ -1,0 +1,183 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+    --bg: #f5f0e8;
+    --bg-card: #fdfaf5;
+    --dark: #2c2416;
+    --mid: #5c4f3a;
+    --light: #9c8e78;
+    --accent: #8b5e3c;
+    --accent-soft: #c49a6c;
+    --border: #e2d9cc;
+    --font-display: 'Times New Roman', Palatino, Georgia, serif;
+    --font-body:'Times New Roman', serif;
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ===== H1 SITE TITLE ===== */
+h1 {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    color: var(--dark);
+    padding: 40px 20px 8px;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 2px;
+    background: var(--accent-soft);
+    margin: 16px auto 0;
+    border-radius: 2px;
+}
+
+/* ===== H3 GENRE HEADING ===== */
+h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: normal;
+    font-style:normal;
+    color: var(--mid);
+    padding: 32px 40px 24px;
+    letter-spacing: 0.03em;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: var(--dark);
+    border-top: 3px solid var(--accent-soft);
+    border-bottom: 3px solid var(--accent-soft);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 20px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.navbar li {
+    float: left;
+}
+
+.navbar a {
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 16px 22px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar a:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+}
+
+/* ===== BOOK GRID ===== */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+    padding: 36px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(44, 36, 22, 0.06);
+}
+
+/* ===== BOOK CARD ===== */
+.book {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.book img {
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 4px 4px 16px rgba(44, 36, 22, 0.18);
+    border-radius: 2px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book img:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 6px 10px 24px rgba(44, 36, 22, 0.22);
+}
+
+.book-text {
+    flex: 1;
+}
+
+.book-text p {
+    margin-bottom: 12px;
+    color: var(--mid);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.book-text p strong {
+    color: var(--dark);
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+/* Rating line styling */
+.book-text p:last-child {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+    main {
+        padding: 0 16px 60px;
+    }
+
+    h3 {
+        padding: 24px 16px 16px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Star Shelf</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+    body {
+        background-color: #f5f0e8;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+        text-align: center;
+        padding: 80px 24px 56px;
+        border-bottom: 1px solid #e2d9cc;
+    }
+
+    .hero-eyebrow {
+        font-family: Georgia, serif;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #c49a6c;
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.1s;
+    }
+
+    .hero-title {
+        font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+        font-size: clamp(3rem, 8vw, 6.5rem);
+        font-weight: normal;
+        letter-spacing: 0.06em;
+        color: #2c2416;
+        line-height: 1;
+        margin: 0 0 10px;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.25s;
+    }
+
+    .hero-divider {
+        width: 70px;
+        height: 2px;
+        background: #c49a6c;
+        margin: 24px auto;
+        border-radius: 2px;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+
+    .hero-tagline {
+        font-family: Georgia, serif;
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        font-style: italic;
+        color: #5c4f3a;
+        max-width: 460px;
+        margin: 0 auto;
+        line-height: 1.9;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.55s;
+    }
+
+    /* ===== GENRE SECTION ===== */
+    .genre-section {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 24px 80px;
+    }
+
+    .genre-section-label {
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif, serif;
+        font-size: 24px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #9c8e78;
+        margin-bottom: 36px;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.7s;
+    }
+
+    .genre-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards 0.85s;
+    }
+
+    .genre-card {
+        display: block;
+        text-decoration: none;
+        background-color: #fdfaf5;
+        border: 1px solid #e2d9cc;
+        border-radius: 4px;
+        padding: 28px 20px;
+        text-align: center;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 8px rgba(44, 36, 22, 0.05);
+    }
+
+    .genre-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(44, 36, 22, 0.1);
+        border-color: #c49a6c;
+    }
+
+    .genre-card .icon {
+        font-size: 28px;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .genre-card .label {
+        font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+        font-size: 1rem;
+        color: #2c2416;
+        letter-spacing: 0.04em;
+    }
+
+    .genre-card .sublabel {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 11px;
+        color: #9c8e78;
+        margin-top: 6px;
+        letter-spacing: 0.06em;
+    }
+
+    /* Last card centred if odd */
+    .genre-card.solo {
+        grid-column: 2 / 3;
+    }
+
+    /* ===== FOOTER ===== */
+    .home-footer {
+        text-align: center;
+        padding: 28px;
+        border-top: 1px solid #e2d9cc;
+        font-family: Georgia, serif;
+        font-size: 12px;
+        color: #9c8e78;
+        letter-spacing: 0.08em;
+    }
+
+    /* ===== ANIMATION ===== */
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+        .genre-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .genre-card.solo {
+            grid-column: auto;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">The Star Shelf</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-tagline">A cozy corner of carefully chosen reads. Pick a genre and find your next favourite story.</p>
+    </div>
+
+    <!-- GENRES -->
+    <div class="genre-section">
+        <p class="genre-section-label">Browse by genre</p>
+        <div class="genre-grid">
+
+            <a href="fantasy.html" class="genre-card">
+                <span class="icon">🧝</span>
+                <span class="label">Fantasy</span>
+                <span class="sublabel">Magic & other worlds</span>
+            </a>
+
+            <a href="romance.html" class="genre-card">
+                <span class="icon">🌹</span>
+                <span class="label">Romance</span>
+                <span class="sublabel">Love in all its forms</span>
+            </a>
+
+            <a href="mystery.html" class="genre-card">
+                <span class="icon">🔍</span>
+                <span class="label">Mystery</span>
+                <span class="sublabel">Secrets & clues</span>
+            </a>
+
+            <a href="thriller.html" class="genre-card">
+                <span class="icon">🖤</span>
+                <span class="label">Thriller</span>
+                <span class="sublabel">Edge of your seat reads</span>
+            </a>
+
+            <a href="Dystopian.html" class="genre-card">
+                <span class="icon">⚡</span>
+                <span class="label">Dystopian</span>
+                <span class="sublabel">Broken worlds & heroes</span>
+            </a>
+
+            <a href="Historical Fiction.html" class="genre-card">
+                <span class="icon">🕰️</span>
+                <span class="label">Historical Fiction</span>
+                <span class="sublabel">Stories from the past</span>
+            </a>
+
+            <a href="literaryfiction.html" class="genre-card solo">
+                <span class="icon">✍️</span>
+                <span class="label">Literary Fiction</span>
+                <span class="sublabel">Words that stay with you</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+        The Star Shelf &nbsp;·&nbsp; Made with 📚 and lots of late nights
+    </footer>
+
+</body>
+</html>

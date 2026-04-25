@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender — The Star Shelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>The Star Shelf</h1>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fantasy.html">Fantasy</a></li>
+            <li><a href="romance.html">Romance</a></li>
+            <li><a href="mystery.html">Mystery</a></li>
+            <li><a href="thriller.html">Thriller</a></li>
+            <li><a href="Dystopian.html">Dystopian</a></li>
+            <li><a href="Historical Fiction.html">Historical Fiction</a></li>
+            <li><a href="literaryfiction.html">Literary Fiction</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h3>Find Your Next Read ✨</h3>
+
+        <div class="recommender-box">
+            <p class="recommender-intro">Tell me your mood and I'll find the perfect book for you from the shelf!</p>
+            
+            <input 
+                type="text" 
+                id="moodInput" 
+                placeholder="e.g. something magical and romantic..." 
+            />
+            
+            <button id="recommendBtn">Find me a book ✨</button>
+
+            <div id="result"></div>
+        </div>
+    </main><script>
+    // Wait for the button to be clicked
+    document.getElementById('recommendBtn').addEventListener('click', async function() {
+
+        // Step 1 — grab what the user typed
+        const mood = document.getElementById('moodInput').value;
+
+        // Step 2 — if they didn't type anything, stop
+        if (!mood) {
+            alert('Please type your mood first!');
+            return;
+        }
+
+        // Step 3 — show a loading message
+        const result = document.getElementById('result');
+        result.style.display = 'block';
+        result.innerHTML = 'Finding the perfect book for you... ✨';
+
+        // Step 4 — send the mood to Claude API
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-api-key': 'YOUR-API-KEY-HERE',
+                'anthropic-version': '2023-06-01'
+            },
+            body: JSON.stringify({
+                model: 'claude-sonnet-4-20250514',
+                max_tokens: 1000,
+                messages: [{
+                    role: 'user',
+                    content: `You are a book recommender for a website called The Star Shelf. 
+                    The user is looking for a book that matches this mood: "${mood}".
+                    Only recommend from these books:
+                   Only recommend from these books:
+- Lightlark by Alex Aster (Fantasy, rating 3.84)
+- Powerless by Lauren Roberts (Fantasy, rating 4.15)
+- Once Upon a Broken Heart by Stephanie Garber (Fantasy, rating 4.06)
+- The Cruel Prince by Holly Black (Fantasy, rating 4.00)
+- ACOTAR by Sarah J Maas (Fantasy, rating 4.22)
+- Throne of Glass by Sarah J Maas (Fantasy, rating 4.19)
+- Assistant to the Villain by Hannah Nicole Maehrer (Fantasy, rating 3.93)
+- Fourth Wing by Rebecca Yarros (Fantasy, rating 4.57)
+- Better Than the Movies by Lynn Painter (Romance, rating 4.25)
+- Binding 13 by Chloe Walsh (Romance, rating 4.45)
+- Mile High by Liz Tomforde (Romance, rating 4.01)
+- Fake Skating by Lynn Painter (Romance, rating 4.25)
+- Beach Read by Emily Henry (Romance, rating 3.96)
+- The Love Hypothesis by Ali Hazelwood (Romance, rating 4.09)
+- The Night We Met by Abby Jimenez (Romance, rating 4.13)
+- Icebreaker by Hannah Grace (Romance, rating 4.25)
+- A Good Girl's Guide to Murder by Holly Jackson (Mystery, rating 4.28)
+- One of Us Is Lying by Karen M. McManus (Mystery, rating 3.91)
+- Truly Devious by Maureen Johnson (Mystery, rating 3.88)
+- The Inheritance Games by Jennifer Lynn Barnes (Mystery, rating 4.12)
+- The Westing Game by Ellen Raskin (Mystery, rating 3.99)
+- Murder on the Orient Express by Agatha Christie (Mystery, rating 4.04)
+- And Then There Were None by Agatha Christie (Mystery, rating 4.27)
+- The Name of This Book Is Secret by Pseudonymous Bosch (Mystery, rating 4.07)
+- The Housemaid by Freida McFadden (Thriller, rating 4.27)
+- The Silent Patient by Alex Michaelides (Thriller, rating 4.16)
+- Never Lie by Freida McFadden (Thriller, rating 4.08)
+- Dear Debbie by Freida McFadden (Thriller, rating 3.99)
+- Verity by Colleen Hoover (Thriller, rating 4.29)
+- That Night by Nidhi Upadhyay (Thriller, rating 3.67)
+- The Family Upstairs by Lisa Jewell (Thriller, rating 3.95)
+- The Shining by Stephen King (Thriller, rating 4.28)
+- Shatter Me by Tahereh Mafi (Dystopian, rating 3.84)
+- The Selection by Kiera Cass (Dystopian, rating 4.07)
+- Red Queen by Victoria Aveyard (Dystopian, rating 3.98)
+- Red Rising by Pierce Brown (Dystopian, rating 4.27)
+- Legend by Marie Lu (Dystopian, rating 4.15)
+- The Hunger Games by Suzanne Collins (Dystopian, rating 4.35)
+- Divergent by Veronica Roth (Dystopian, rating 4.13)
+- The Maze Runner by James Dashner (Dystopian, rating 4.06)
+- The Boy in the Striped Pyjamas by John Boyne (Historical Fiction, rating 4.16)
+- The Great Alone by Kristin Hannah (Historical Fiction, rating 4.46)
+- Daisy Jones and The Six by Taylor Jenkins Reid (Historical Fiction, rating 4.20)
+- The Duke and I by Julia Quinn (Historical Fiction, rating 3.79)
+- Babel by R.F. Kuang (Historical Fiction, rating 4.14)
+- My Lady Jane by Cynthia Hand (Historical Fiction, rating 3.99)
+- The Nightingale by Kristin Hannah (Historical Fiction, rating 4.65)
+- The Palace of Illusions by Chitra Banerjee Divakaruni (Historical Fiction, rating unrated)
+- The Seven Husbands of Evelyn Hugo by Taylor Jenkins Reid (Literary Fiction, rating 4.39)
+- Normal People by Sally Rooney (Literary Fiction, rating 3.81)
+- The Song of Achilles by Madeline Miller (Literary Fiction, rating 4.30)
+- The Wedding People by Alison Espach (Literary Fiction, rating 4.07)
+- Tomorrow and Tomorrow and Tomorrow by Gabrielle Zevin (Literary Fiction, rating 4.11)
+- Hello Beautiful by Ann Napolitano (Literary Fiction, rating 4.13)
+- Carrie Soto Is Back by Taylor Jenkins Reid (Literary Fiction, rating 4.20)
+- The Rachel Incident by Caroline O'Donoghue (Literary Fiction, rating 4.06)
+
+
+
+</body>
+</html>
